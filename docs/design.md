@@ -63,6 +63,10 @@ the package uses the additive `decodeUrlSafe`:
 names. The comparison is on the decoded key, so `"a"` and `"\u0061"` collide.
 The package never adds a second JSON grammar.
 
+`sign` re-parses its own serialized payload with duplicate rejection before
+signing. A `JsonNode` can come from a lenient parse and still carry duplicate
+member names; the producer must not emit a token its own verifier rejects.
+
 ## HMAC
 
 The stdlib provides HMAC-SHA-256 and HMAC-SHA-384; the local patch adds
