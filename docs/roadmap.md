@@ -74,3 +74,5 @@ tokens.
 | Compression | BREACH risk | future, explicit opt-in |
 | `jku`/`x5u` fetching | SSRF risk | never automatic |
 | Multiple signatures | JWT compact uses one | advanced JWS |
+| Fractional NumericDate | strict `JInt` only in the MVP | phase 1 `Compat` profile |
+| NumericDate after 2038 on 32-bit | `%*` builds with `int` | int64 JSON support or 64-bit target |
