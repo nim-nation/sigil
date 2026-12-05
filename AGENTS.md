@@ -17,6 +17,9 @@
 - Signature comparison uses `constantTimeEquals`. Do not use `==` on MACs.
 - Errors are `Result` values, not exceptions. `JwtError.detail` must never
   contain token, signature or key material.
+- `sign` re-parses its own serialized payload with duplicate rejection before
+  signing; a `JsonNode` from a lenient parse must not produce an ambiguous
+  token.
 - Keep the public umbrella small: `alg`, `errors`, `jwt`, `keys`. Low-level
   `jws`, `header` and `base64url` are opt-in.
 - Run `NIMONY=$HOME/Development/projects/nimony-src/bin/nimony ./ci/check.sh`

@@ -1,6 +1,6 @@
 import std/[assertions, json, result, syncio]
 import jot
-import jot/dom
+import jot/[dom, parse]
 import sigil
 import sigil/[base64url, header, jws]
 
@@ -105,6 +105,17 @@ proc main() {.raises.} =
     jeBadClaim)
   let badAud = rawToken("""{"aud":7,"exp":2000000000}""", key)
   expectError(badAud, key, HS256, now, VerifyOptions(), jeBadClaim)
+
+  # A JsonNode that came from a lenient parse can still carry duplicates;
+  # sign must refuse to produce a token its own verifier rejects.
+  var lenient = parseJsonLimited("""{"exp":1,"exp":2}""",
+                                 rejectDuplicateKeys = false)
+  case sign(lenient.root, key, HS256)
+  of Ok(_):
+    echo "duplicate claims were signed"
+    assert false
+  of Err(e):
+    assert e.kind == jeBadClaims
 
   # Duplicate claim names are rejected by the JWT layer.
   let dupPayload = "{\"exp\":1,\"exp\":2}"

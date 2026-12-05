@@ -73,7 +73,7 @@ clock.
 | `verify(token, key, alg, opts)` | the same, against the system clock |
 | `JwtError`, `message(e)` | typed failure and a short description |
 
-`SignOptions`: `typ` (default `"JWT"`) and `kid`.
+`SignOptions`: `typ` (default `"JWT"`), `kid` and `maxJsonDepth`.
 `VerifyOptions`: `issuer`, `audience`, `leeway`, `requireExp`,
 `requireTyp`, `expectedTyp`, `expectedKid`, and the size/depth limits.
 

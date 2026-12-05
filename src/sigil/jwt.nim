@@ -13,6 +13,7 @@ type
   SignOptions* = object
     typ*: string = "JWT"
     kid*: string
+    maxJsonDepth*: int = 32
 
   VerifyOptions* = object
     issuer*: string
@@ -36,6 +37,12 @@ proc sign*(claims: JsonNode; key: HmacKey; alg: Alg = HS256;
     return err(e)
   let header = Header(alg: alg, typ: opts.typ, kid: opts.kid)
   let payload = $claims
+  # Do not sign a document that our own verifier would reject: a JsonNode can
+  # come from a lenient parse and still carry duplicate member names.
+  var checkTree = parseJsonLimited(payload, maxDepth = opts.maxJsonDepth,
+                                   rejectDuplicateKeys = true)
+  if hasError(checkTree):
+    return err(jwtError(jeBadClaims, detail = errorMsg(checkTree)))
   result = signJws(payload, key, header)
 
 proc verifyAt*(token: string; key: HmacKey; alg: Alg; now: int64;
