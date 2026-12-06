@@ -22,7 +22,7 @@
   token.
 - Keep the public umbrella small: `alg`, `errors`, `jwt`, `keys`. Low-level
   `jws`, `header` and `base64url` are opt-in.
-- Run `NIMONY=$HOME/Development/projects/nimony-src/bin/nimony ./ci/check.sh`
+- Run `./ci/check.sh`
   after any change.
 - Keep `README.md`, `docs/design.md`, `docs/security.md` and
   `docs/roadmap.md` in sync with the API and limits.

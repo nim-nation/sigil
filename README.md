@@ -23,7 +23,7 @@ rejectDuplicateKeys = true)`, which is the default.
 Until the stdlib changes are merged upstream, use the local toolchain:
 
 ```sh
-NIMONY=$HOME/Development/projects/nimony-src/bin/nimony ./ci/check.sh
+./ci/check.sh
 ```
 
 `nimony.paths` lists `src` and `../jot/src`.
@@ -104,7 +104,7 @@ See [docs/roadmap.md](docs/roadmap.md) and
 ## Tests
 
 ```sh
-NIMONY=$HOME/Development/projects/nimony-src/bin/nimony ./ci/check.sh
+./ci/check.sh
 ```
 
 The suite covers RFC 7515 Appendix A.1, HS256/384/512 round-trips, RFC 4231,
