@@ -36,6 +36,10 @@ ID token validation (`nonce`, `at_hash`, `c_hash`, `auth_time`, `acr`,
 `amr`), access token profile RFC 9068, discovery, JWKS fetch/cache with an
 origin allowlist, introspection RFC 7662 and revocation RFC 7009.
 
+Note: OAuth2 authorization-code/device flows with opaque provider tokens are
+not sigil's job; they live in `oath/oauth` (core) and `breeze/oauth`
+(transport/routes). Sigil validates OIDC ID tokens and JOSE profiles only.
+
 ## Phase 4 — Logout and sessions
 
 First slice: immediate logout via a `jti` denylist until `exp`, or a per-user
