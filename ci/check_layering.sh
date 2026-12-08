@@ -13,7 +13,7 @@ discard k.len
 EOF
 
 cd "$root"
-if ! "$nimony" c -p:"$root/src" -p:"$root/../jot/src" --depfile:"$tmp/dep.nif" "$tmp/probe.nim" >/dev/null 2>&1; then
+if ! "$nimony" c -p:"$root/src" -p:"$root/deps/jot/src" --depfile:"$tmp/dep.nif" "$tmp/probe.nim" >/dev/null 2>&1; then
   echo "sigil-layering: FAIL (probe did not compile)"
   exit 1
 fi

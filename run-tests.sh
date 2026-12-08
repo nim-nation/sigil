@@ -5,5 +5,6 @@ nimony=${NIMONY:-nimony}
 cd "$root"
 for t in tests/test_*.nim; do
   echo "== $t"
-  "$nimony" c -r -p:../jot/src "$t"
+  "$nimony" c -r "$t"
 done
+"$root/examples/run-all.sh"

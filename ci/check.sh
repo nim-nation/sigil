@@ -2,5 +2,5 @@
 set -eu
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 "$root/ci/check_layering.sh"
-"$root/run-tests.sh"
+# Tests live in run-tests.sh, a separate CI job (test stage).
 "$root/examples/run-all.sh"
